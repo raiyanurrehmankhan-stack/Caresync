@@ -81,7 +81,7 @@ begin return (select coalesce(jsonb_agg(to_jsonb(d)),'[]') from (select d.id,d.s
   pr.display_name from public.doctors d join public.profiles pr on pr.user_id=d.user_id where d.hospital_id=p.hospital_id
   and (p.role='hospital_admin' or d.active) and (p.role<>'doctor' or d.user_id=p.user_id)
   order by pr.display_name limit 200)d); end $$;
-create function public.care_invite(p_email text,p_role app.role,p_name text,p_details jsonb default null) returns jsonb
+create function public.care_invite(p_email text,p_role text,p_name text,p_details jsonb default null) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare p public.profiles:=app.require_role(array['hospital_admin']::app.role[]); i public.staff_invites;
 begin
@@ -92,7 +92,7 @@ begin
  if exists(select 1 from public.staff_invites where hospital_id=p.hospital_id and email=lower(btrim(p_email))
   and accepted_at is null and expires_at>now()) then raise sqlstate 'PT409'; end if;
  insert into public.staff_invites(hospital_id,email,role,display_name,expires_at,doctor_details)
- values(p.hospital_id,lower(btrim(p_email)),p_role,p_name,now()+interval '7 days',p_details) returning * into i;
+ values(p.hospital_id,lower(btrim(p_email)),p_role::app.role,p_name,now()+interval '7 days',p_details) returning * into i;
  perform app.audit(p.hospital_id,'invite','staff_invite',i.id);
  return jsonb_build_object('id',i.id,'role',i.role,'expiresAt',i.expires_at);
 end $$;
@@ -219,8 +219,8 @@ revoke all on function public.care_settings(jsonb) from public,anon;
 grant execute on function public.care_settings(jsonb) to authenticated;
 revoke all on function public.care_doctors() from public,anon;
 grant execute on function public.care_doctors() to authenticated;
-revoke all on function public.care_invite(text,app.role,text,jsonb) from public,anon;
-grant execute on function public.care_invite(text,app.role,text,jsonb) to authenticated;
+revoke all on function public.care_invite(text,text,text,jsonb) from public,anon;
+grant execute on function public.care_invite(text,text,text,jsonb) to authenticated;
 revoke all on function public.care_claim_profile(text,text,text,text,boolean) from public,anon;
 grant execute on function public.care_claim_profile(text,text,text,text,boolean) to authenticated;
 revoke all on function public.care_doctor_update(uuid,text,text,text,boolean) from public,anon;

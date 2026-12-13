@@ -54,3 +54,9 @@ Run `git remote -v`, `git fetch origin`, and `git branch -r` with the founder's 
 - package.json / package-lock.json: added @supabase/ssr, @supabase/supabase-js, server-only, pdfkit, @types/pdfkit (dev), @electric-sql/pglite (dev), scripts test:backend and test:backend:db, engines node >=22; no existing package upgraded or removed.
 - Verified: lint, typecheck, 5 frontend unit tests, 18 backend rule tests, database test (migrations + forced RLS + tenant scope), production build (53 API routes), pages load with no browser console errors; API refuses requests by design (production guard).
 - Not done: screens still use mock data; missing features listed in docs/BACKEND-PACKAGE-REPORT.txt; nothing applied to Supabase; main unchanged.
+
+## End-to-end verification on local Supabase — 2026-12-13
+
+- supabase/migrations/002_security.sql: on real Supabase every booking, prescription and pharmacy RPC failed ("permission denied for schema auth") because app.audit() (security invoker) called auth.uid() as caresync_runtime, and Supabase silently ignores granting auth schema USAGE to it → added definer helper app.uid() and used it in app.audit().
+- supabase/migrations/006_admin_reports.sql: every staff invite failed ("permission denied for schema app") because care_invite took an app.role parameter that PostgREST cannot cast for authenticated users → parameter is now text, cast to app.role inside after the existing validation; grants updated.
+- docs/VERIFICATION-REPORT.md (new): results of the end-to-end run (177/177 checks, 58/58 routes, 0 server errors) and what remains unverified.

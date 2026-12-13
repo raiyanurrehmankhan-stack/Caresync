@@ -48,10 +48,17 @@ begin
     raise sqlstate 'PT403' using message='Access denied.';
   end if;
 end $$;
+-- caresync_runtime cannot be granted USAGE on Supabase's auth schema, so callers it owns read the
+-- current user through this definer helper instead of calling auth.uid() directly.
+create function app.uid() returns uuid language sql stable security definer set search_path='' as $$
+ select auth.uid()
+$$;
+revoke all on function app.uid() from public;
+grant execute on function app.uid() to authenticated, caresync_runtime;
 create function app.audit(p_hospital uuid,p_action text,p_type text,p_id uuid default null)
 returns void language sql security invoker set search_path='' as $$
  insert into public.audit_log(hospital_id,actor_id,action,record_type,record_id)
- values(p_hospital,auth.uid(),p_action,p_type,p_id)
+ values(p_hospital,app.uid(),p_action,p_type,p_id)
 $$;
 create function app.immutable_audit() returns trigger language plpgsql set search_path='' as $$
 begin raise exception 'Audit records are append-only'; end $$;
