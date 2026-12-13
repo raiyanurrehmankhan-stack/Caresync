@@ -43,3 +43,14 @@ Run `git remote -v`, `git fetch origin`, and `git branch -r` with the founder's 
 - src-backup/ (new): safety copy of src was requested before changes → restored the unmodified src from the initial commit (71a80f4), since the two renames were already committed; added `src-backup/` to .gitignore so it is never committed or packaged (it is already outside tsconfig, ESLint and Next lint scope).
 - next.config.mjs: Next warned about multiple lockfiles when parent folders hold a package-lock.json → set `outputFileTracingRoot` to the project folder via `dirname(fileURLToPath(import.meta.url))` (ESM form); existing security headers unchanged.
 - next.config.mjs: on Vercel every page returned "Application error: a server-side exception" (500) because webpack module concatenation left src/features/app.tsx out of the React Client Manifest ("Could not find the module …app.tsx#default"); bug predates this session and was hidden by the earlier lint failure → disabled `optimization.concatenateModules` for the client (browser) bundle only; verified clean build, 10 routes return 200, pages render and role switching works in Chromium with no console errors.
+
+## Supabase integration (infrastructure only) — 2026-12-13
+
+- package.json / package-lock.json: no Supabase SDK → added @supabase/supabase-js ^2.120.0, @supabase/ssr ^0.12.7 and server-only; added engines node >=22 (required by supabase-js 2.120); npm re-sorted keys alphabetically; no existing package upgraded or removed.
+- src/lib/supabase/env.ts (new): reads NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, returns null when unset so the site still works, and derives the CSP connect-src origins.
+- src/lib/supabase/client.ts (new): browser client via createBrowserClient with public values only.
+- src/lib/supabase/server.ts (new): per-request server client via createServerClient and next/headers cookies; guarded by `server-only`.
+- src/lib/supabase/middleware.ts (new): updateSession refreshes auth cookies with auth.getClaims(), copies Supabase's no-cache headers onto responses that set cookies, keeps the existing request headers (nonce/CSP), and skips cleanly when Supabase is not configured.
+- src/middleware.ts: CSP had no connect-src, so the browser would block Supabase → added connect-src 'self' plus the Supabase https/wss origin; response now comes from updateSession; nonce and every other CSP directive unchanged.
+- .env.example: added the two public Supabase variable names (empty) and a commented, server-only SUPABASE_SECRET_KEY note. Values live only in the Git-ignored .env.local and in Vercel.
+- Not done by design: no admin/secret-key client, no tables, no RLS policies, no screens wired to Supabase, no real login — pending schema approval.
