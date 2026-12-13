@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CareSync Pharmacy</title>
+<meta name="claude:search" content="Interactive demo of a hospital pharmacy dispensing screen for CareSync, a multi-hospital SaaS. Staff scan medicine batch numbers, expired batches block payment, and the colour theme is detected automatically from an uploaded hospital logo, in light and dark mode.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#F4F7F5;--panel:#fff;--border:#DDE5E0;--text:#14201B;--muted:#5D6B64;--accent:#2F6F5E;--ink:#fff;--danger:#B42318;--danger-bg:#FDECEA;--warn-bg:#FBF3DF;--warn:#7A5410;color-scheme:light;
+--sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1316;--panel:#161B1F;--border:#262D35;--text:#E6E9EC;--muted:#8E99A3;--accent:#D9BE8C;--ink:#14110B;--danger:#F07167;--danger-bg:#2A1717;--warn-bg:#2A2416;--warn:#D9BE8C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1316;--panel:#161B1F;--border:#262D35;--text:#E6E9EC;--muted:#8E99A3;--accent:#D9BE8C;--ink:#14110B;--danger:#F07167;--danger-bg:#2A1717;--warn-bg:#2A2416;--warn:#D9BE8C;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 14px/1.45 var(--sans);min-height:100vh}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:56px 1fr;min-height:100vh}
+.rail{border-right:1px solid var(--border);background:var(--panel);display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0}
+.rail button{width:36px;height:36px;border:0;background:none;border-radius:8px;color:var(--muted);display:grid;place-items:center}
+.rail button[aria-current]{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;align-items:center;gap:16px;padding:12px 24px;border-bottom:1px solid var(--border);background:var(--panel);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.brand img{height:28px;max-width:80px;object-fit:contain}
+.brand .sep{color:var(--muted);font-weight:400}.brand small{font-weight:400;color:var(--muted)}
+.sp{flex:1}
+.seg{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 12px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.btn{border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:7px 14px}
+.btn.pri{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:500}
+.btn:disabled{background:transparent;color:var(--muted);border-color:var(--border);cursor:not-allowed;font-weight:400}
+main{padding:24px;max-width:1280px}
+h1{font-size:20px;font-weight:600;margin:0 0 16px;letter-spacing:-.01em}
+.brandpanel{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:16px;margin-bottom:24px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:24px}
+.brandpanel[hidden]{display:none}
+.brandpanel h2{font-size:13px;margin:0 0 8px;font-weight:600}
+.brandpanel p{margin:0 0 10px;color:var(--muted);font-size:13px}
+.drop{display:block;border:1px dashed var(--border);border-radius:8px;padding:14px;text-align:center;color:var(--muted);cursor:pointer}
+.drop:hover{border-color:var(--accent);color:var(--text)}
+.drop input{display:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sample{border:1px solid var(--border);background:#fff;border-radius:8px;padding:4px;width:44px;height:44px}
+.sample img{width:100%;height:100%;object-fit:contain}
+.sw{width:40px;height:40px;border-radius:8px;border:1px solid var(--border)}
+.sw[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
+.hex{font-family:var(--mono);width:110px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:13px;background:var(--panel);color:var(--muted)}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.q{padding:12px 14px;border-bottom:1px solid var(--border)}.q:last-child{border:0}
+.q.sel{box-shadow:inset 3px 0 0 var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.q .t{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;font-family:var(--mono)}
+.q b{display:block;font-weight:600;margin-top:2px}.q span.d{color:var(--muted);font-size:12px}
+.tag{font-family:var(--sans);font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--border);white-space:nowrap}
+.tag.ok{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.tag.warn{color:var(--warn);background:var(--warn-bg);border-color:transparent}
+.tag.bad{color:var(--danger);background:var(--danger-bg);border-color:transparent}
+.detail{padding:20px}
+.dh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.dh h3{margin:0;font-size:17px}.dh .m{color:var(--muted);font-size:13px}
+.rx{font-family:var(--mono);font-size:15px;letter-spacing:.04em;font-weight:500}
+.alert{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;margin-bottom:16px;font-size:13px}
+.scan{display:flex;gap:8px;margin-bottom:6px;max-width:460px}
+.scan input{flex:1;font-family:var(--mono);padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.hint{color:var(--muted);font-size:12px;margin:0 0 14px;min-height:18px}.hint.err{color:var(--danger)}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top}tr:last-child td{border:0}
+td small{display:block;color:var(--muted);font-size:12px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.m{font-family:var(--mono);font-size:13px}
+tr.exp td{background:var(--danger-bg)}
+.rb{margin-top:6px;border:1px solid var(--danger);background:none;color:var(--danger);border-radius:6px;padding:2px 10px;font-size:12px}
+.banner{margin:16px 0 0;padding:10px 14px;border-radius:8px;background:var(--danger-bg);color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 40%,transparent)}
+.banner.good{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.bot{display:grid;grid-template-columns:1fr 280px;gap:16px;margin-top:16px}
+.note{border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--muted)}
+.note b{color:var(--text);font-weight:500}
+.tot{border:1px solid var(--border);border-radius:8px;padding:12px}
+.tot div{display:flex;justify-content:space-between;padding:2px 0;font-variant-numeric:tabular-nums}
+.tot .net{border-top:1px solid var(--border);margin-top:6px;padding-top:8px;font-weight:600}
+.otp{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.otp input{font-family:var(--mono);letter-spacing:.3em;width:150px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);text-align:center}
+.otp input:disabled{opacity:.5}
+.acts{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (max-width:980px){.grid,.brandpanel,.bot{grid-template-columns:1fr}.app{grid-template-columns:1fr}.rail{display:none}main{padding:16px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="rail" aria-label="Sections">
+<button aria-current="page" title="Prescriptions"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg></button>
+<button title="Appointments"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button>
+<button title="Inventory"><svg class="i" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></button>
+<button title="Reports"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></button>
+</nav>
+<div>
+<header>
+<div class="brand"><span id="logoSlot"></span><span id="hName">Shifa Care Hospital</span><span class="sep">on</span><small>CareSync</small></div>
+<span class="sp"></span>
+<span style="color:var(--muted)">Sat, 12 Dec 2026</span>
+<button class="btn" id="bToggle" aria-expanded="true">Branding</button>
+<div class="seg" role="group" aria-label="Theme"><button id="tL" aria-pressed="true">Light</button><button id="tD" aria-pressed="false">Dark</button></div>
+</header>
+<main>
+<section class="brandpanel" id="bp" aria-label="Hospital branding">
+<div><h2>Hospital logo</h2><p>Upload a logo. The colour theme is detected from it automatically.</p>
+<label class="drop"><input type="file" id="file" accept="image/*">Choose a logo image (PNG, JPG, SVG)</label></div>
+<div><h2>Or try a sample hospital</h2><p>Each one has a different logo and brand colour.</p>
+<div class="row" id="samples"></div></div>
+<div><h2>Detected colours</h2><p id="detMsg">Pick one, or type your own.</p>
+<div class="row" id="swatches"></div>
+<div class="row" style="margin-top:10px"><input class="hex" id="hex" value="#2F6F5E" maxlength="7" aria-label="Accent colour hex"><button class="btn" id="reset">Reset</button></div></div>
+</section>
+
+<h1>Pharmacy dispensing</h1>
+<div class="filters"><span class="chip on">All (5)</span><span class="chip">Pending verification</span><span class="chip">Ready to dispense</span><span class="chip">Awaiting payment</span><span class="chip">Completed (128)</span></div>
+<div class="grid">
+<div class="card" id="queue"></div>
+<div class="card detail">
+<div class="dh"><div><h3>Zainab Bibi</h3><div class="m">48 years, female. MRN #482-1093</div><div class="m">Dr. Asim Qureshi, Cardiology. Issued today, 14:48</div></div>
+<div style="text-align:right"><div class="m" style="color:var(--muted);font-size:12px">Prescription ID</div><div class="rx">RX-7K4M-92QD</div></div></div>
+<div class="alert">Allergy alert: penicillin sensitive (from patient history)</div>
+<label for="scanIn" style="font-weight:500;display:block;margin-bottom:6px">Scan batch</label>
+<div class="scan"><input id="scanIn" placeholder="Scan or type a batch number" autocomplete="off"><button class="btn" id="scanBtn">Check</button></div>
+<p class="hint" id="hint">Try B2291 (expired), B4028 (valid) or B3310 (fresh Risek stock).</p>
+<div class="tw"><table><thead><tr><th>Medicine</th><th>Dosage</th><th>Batch</th><th>Expiry</th><th class="n">Qty</th><th>Shelf</th><th class="n">Total (PKR)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="banner"></div>
+<div class="bot"><div class="note"><b>Physician note</b><br>Refill 1 of 3. Monitor BP at next clinic visit. Patient advised on medication adherence.</div>
+<div class="tot" id="tot"></div></div>
+<div class="otp"><label for="otp" style="font-weight:500">Patient OTP</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="000000" aria-describedby="otpH"><span id="otpH" style="color:var(--muted);font-size:12px">6-digit code sent to the patient’s mobile. Demo: any 6 digits.</span></div>
+<div class="acts"><div class="row"><button class="btn">Print labels</button><button class="btn">Hold order</button></div><button class="btn pri" id="go" disabled>Confirm payment and dispense</button></div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const TODAY=new Date(2026,11,12);
+const items=[
+{n:'Tab. Concor 5mg',f:'Bisoprolol fumarate',d:'1 tab daily, morning',b:'B4028',e:'2027-12',q:'30 tabs',s:'A-12',t:480},
+{n:'Cap. Risek 40mg',f:'Omeprazole',d:'1 cap before breakfast',b:'B2291',e:'2026-08',q:'14 caps',s:'B-04',t:350},
+{n:'Tab. Lipiget 20mg',f:'Atorvastatin',d:'1 tab at night',b:'B5812',e:'2027-11',q:'30 tabs',s:'A-21',t:620},
+{n:'Syr. Panadol 120mg/5ml',f:'Paracetamol',d:'5 ml three times a day as needed',b:'B0421',e:'2028-01',q:'2 bottles',s:'D-02',t:190}];
+const stock={B3310:{n:'Cap. Risek 40mg',e:'2028-06'}};
+let scanned={},done=false;
+const $=id=>document.getElementById(id);
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtE=e=>{const[y,m]=e.split('-');return MONTHS[m-1]+' '+y};
+const isExp=it=>{const[y,m]=it.e.split('-').map(Number);return new Date(y,m,0)<TODAY};
+const pkr=v=>'PKR '+v.toLocaleString('en-US',{minimumFractionDigits:2});
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2400)}
+function hint(m,err){const h=$('hint');h.textContent=m;h.className='hint'+(err?' err':'')}
+
+function renderQueue(){
+const qs=[['4209','Zainab Bibi','48 yrs, F','Dr. Asim Qureshi','Pending verification','warn'],['4210','Muhammad Farhan','32 yrs, M','Dr. Kamran Siddiqui','Ready to dispense','ok'],['4211','Amna Sheikh','55 yrs, F','Dr. Sara Khan','Ready to dispense','ok'],['4212','Hamza Tariq','21 yrs, M','Dr. Bilal Ahmed','Awaiting payment','warn'],['4213','Fatima Jamil','67 yrs, F','Dr. Asim Qureshi','Pending verification','warn']];
+$('queue').innerHTML=qs.map((q,i)=>{let lab=q[4],c=q[5];if(i==0){if(done){lab='Dispensed';c='ok'}else if(items.some(isExp)){lab='Blocked: expired batch';c='bad'}}
+return `<div class="q ${i==0?'sel':''}"><div class="t"><span>#PH-${q[0]}</span><span class="tag ${c}">${lab}</span></div><b>${q[1]}</b><span class="d">${q[2]}. ${q[3]}</span></div>`}).join('')}
+
+function render(){
+const anyExp=items.some(isExp);
+$('rows').innerHTML=items.map((it,i)=>{const x=isExp(it);
+return `<tr class="${x?'exp':''}"><td>${it.n}<small>${it.f}</small></td><td>${it.d}</td><td class="m">${it.b}${scanned[it.b]&&!x?'<small style="color:var(--accent)">Scanned</small>':''}</td><td class="m">${fmtE(it.e)}${x?'<br><span class="tag bad">Expired</span><br><button class="rb" data-r="'+i+'">Replace batch</button>':''}</td><td class="n">${it.q}</td><td>${it.s}</td><td class="n">${x?'<span style="color:var(--danger)">Blocked</span>':it.t.toFixed(2)}</td></tr>`}).join('');
+document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>replace(+b.dataset.r));
+const sub=items.filter(i=>!isExp(i)).reduce((a,i)=>a+i.t,0),sb=sub*.1;
+$('tot').innerHTML=`<div><span>Subtotal</span><span>${pkr(sub)}</span></div><div><span>Hospital subsidy (10%)</span><span>-${pkr(sb)}</span></div><div><span>Sales tax (0%)</span><span>${pkr(0)}</span></div><div class="net"><span>Net total</span><span>${pkr(sub-sb)}</span></div>`;
+$('banner').innerHTML=done?'<div class="banner good">Dispensed. Receipt saved and today’s report updated.</div>':anyExp?'<div class="banner">Expired batch. Dispensing is blocked until the batch is replaced.</div>':'';
+const otp=$('otp');otp.disabled=anyExp||done;
+$('go').disabled=anyExp||done||otp.value.length!==6;
+$('go').textContent=done?'Dispensed':'Confirm payment and dispense';
+renderQueue()}
+
+function replace(i){const it=items[i];it.b='B3310';it.e='2028-06';scanned['B3310']=true;hint('Batch B3310 loaded. Expires '+fmtE(it.e)+'.');toast('Batch replaced');render()}
+function doScan(){const c=$('scanIn').value.trim().toUpperCase();if(!c)return;
+const it=items.find(x=>x.b===c);
+if(it){scanned[c]=true;if(isExp(it)){hint('Batch '+c+' expired '+fmtE(it.e)+'. Payment is blocked.',1)}else hint('Batch '+c+' is valid. Expires '+fmtE(it.e)+'.')}
+else if(stock[c]){const t=items.findIndex(x=>x.n===stock[c].n);if(t>-1)replace(t);else hint('Batch '+c+' is not on this prescription.',1)}
+else hint('Batch '+c+' was not found in stock or on this prescription.',1);
+$('scanIn').value='';render()}
+$('scanBtn').onclick=doScan;$('scanIn').onkeydown=e=>{if(e.key==='Enter')doScan()};
+$('otp').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');render()};
+$('go').onclick=()=>{done=true;toast('Dispensed');render()};
+
+/* ---------- colour tools ---------- */
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
+function hsl2hex(h,s,l){h=((h%360)+360)%360;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return'#'+[f(0),f(8),f(4)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+function hex2rgb(x){const n=parseInt(x.slice(1),16);return[n>>16,n>>8&255,n&255]}
+const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+
+let brand='#2F6F5E',theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+function applyBrand(){
+const[r,g,b]=hex2rgb(brand);let[h,s,l]=rgb2hsl(r,g,b);const root=document.documentElement.style;
+s=clamp(s,.2,.7);let acc;
+if(theme==='dark'){acc=hsl2hex(h,Math.min(s,.55),clamp(l,.64,.74));
+['--bg',hsl2hex(h,.16,.075)],['--panel',hsl2hex(h,.14,.105)];
+root.setProperty('--bg',hsl2hex(h,.16,.075));root.setProperty('--panel',hsl2hex(h,.14,.105));root.setProperty('--border',hsl2hex(h,.12,.19));root.setProperty('--text',hsl2hex(h,.15,.91));root.setProperty('--muted',hsl2hex(h,.08,.62));root.setProperty('--ink',hsl2hex(h,.35,.08));
+}else{let L=Math.min(l,.5);acc=hsl2hex(h,s,L);while(contrast(hex2rgb(acc),[255,255,255])<4.5&&L>.12){L-=.02;acc=hsl2hex(h,s,L)}
+root.setProperty('--bg',hsl2hex(h,.2,.96));root.setProperty('--panel','#ffffff');root.setProperty('--border',hsl2hex(h,.14,.88));root.setProperty('--text',hsl2hex(h,.3,.1));root.setProperty('--muted',hsl2hex(h,.1,.4));root.setProperty('--ink','#ffffff')}
+root.setProperty('--accent',acc)}
+function setTheme(t){theme=t;document.documentElement.setAttribute('data-theme',t);$('tL').setAttribute('aria-pressed',t==='light');$('tD').setAttribute('aria-pressed',t==='dark');applyBrand()}
+$('tL').onclick=()=>setTheme('light');$('tD').onclick=()=>setTheme('dark');
+$('bToggle').onclick=()=>{const p=$('bp');p.hidden=!p.hidden;$('bToggle').setAttribute('aria-expanded',!p.hidden)};
+
+function extract(img){
+const c=document.createElement('canvas'),S=64;c.width=c.height=S;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,S,S);
+let d;try{d=x.getImageData(0,0,S,S).data}catch(e){return[]}
+const bk={};
+for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const[h,s,l]=rgb2hsl(d[i],d[i+1],d[i+2]);if(s<.2||l>.93||l<.08)continue;
+const k=(d[i]>>5)+'-'+(d[i+1]>>5)+'-'+(d[i+2]>>5);const o=bk[k]||(bk[k]={n:0,r:0,g:0,b:0,h:h,w:0});o.n++;o.r+=d[i];o.g+=d[i+1];o.b+=d[i+2];o.w+=1+s}
+const list=Object.values(bk).sort((a,b)=>b.w-a.w),out=[];
+for(const o of list){const hh=rgb2hsl(o.r/o.n,o.g/o.n,o.b/o.n)[0];if(out.every(p=>{const dh=Math.abs(p.h-hh);return Math.min(dh,360-dh)>28})){out.push({h:hh,hex:'#'+[o.r,o.g,o.b].map(v=>Math.round(v/o.n).toString(16).padStart(2,'0')).join('')});if(out.length===3)break}}
+return out.map(o=>o.hex)}
+function showSw(cols,msg){const w=$('swatches');w.innerHTML=cols.map(c=>`<button class="sw" style="background:${c}" data-c="${c}" aria-label="Use ${c}" aria-pressed="${c===brand}"></button>`).join('');
+w.querySelectorAll('.sw').forEach(b=>b.onclick=()=>pick(b.dataset.c));$('detMsg').textContent=msg}
+function pick(c){brand=c;$('hex').value=c.toUpperCase();document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));applyBrand()}
+function useLogo(src,name){const img=new Image();img.onload=()=>{
+const cols=extract(img);$('logoSlot').innerHTML='';const li=document.createElement('img');li.src=src;li.alt='';$('logoSlot').appendChild(li);
+if(name)$('hName').textContent=name;
+if(cols.length){showSw(cols,'Detected from your logo. Tap another colour to switch.');pick(cols[0])}
+else{showSw([],'No strong colour found in this logo. Type a hex colour below.')}};img.src=src}
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>useLogo(r.result,f.name.replace(/\.[^.]+$/,'').slice(0,28));r.readAsDataURL(f)};
+$('hex').onchange=e=>{let v=e.target.value.trim();if(!v.startsWith('#'))v='#'+v;if(/^#[0-9a-fA-F]{6}$/.test(v))pick(v);else toast('Enter a 6-digit hex colour')};
+const svg=(bg,sh)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">${sh(bg)}</svg>`);
+const samples=[
+{n:'Shifa Care Hospital',s:svg('#1F6B58',c=>`<circle cx="48" cy="48" r="40" fill="${c}"/><path d="M40 24h16v16h16v16H56v16H40V56H24V40h16z" fill="#fff"/>`)},
+{n:'Meher Medical Centre',s:svg('#1B3F8F',c=>`<rect x="10" y="10" width="76" height="76" rx="14" fill="${c}"/><path d="M28 66V30l20 22 20-22v36" stroke="#fff" stroke-width="8" fill="none" stroke-linejoin="round"/><circle cx="48" cy="22" r="5" fill="#E8A33D"/>`)},
+{n:'Noor Women’s Hospital',s:svg('#A32A4A',c=>`<path d="M48 84C20 62 12 44 12 32a18 18 0 0 1 36-4 18 18 0 0 1 36 4c0 12-8 30-36 52z" fill="${c}"/><path d="M40 36h16M48 28v16" stroke="#fff" stroke-width="6"/>`)}];
+$('samples').innerHTML=samples.map((x,i)=>`<button class="sample" data-i="${i}" aria-label="Use ${x.n}"><img alt="" src="${x.s}"></button>`).join('');
+document.querySelectorAll('.sample').forEach(b=>b.onclick=()=>{const x=samples[+b.dataset.i];useLogo(x.s,x.n)});
+$('reset').onclick=()=>{$('logoSlot').innerHTML='';$('hName').textContent='Shifa Care Hospital';$('swatches').innerHTML='';$('detMsg').textContent='Pick one, or type your own.';$('file').value='';pick('#2F6F5E')};
+
+useLogo(samples[0].s,samples[0].n);
+setTheme(theme);render();
+</script>
+</body>
+</html>
