@@ -1,3 +1,3 @@
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-export { reset as POST } from '../../../../../../server/auth/routes';
+export { reset as POST } from '@backend/server/auth/routes';

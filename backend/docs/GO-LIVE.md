@@ -7,7 +7,7 @@ Never paste keys into chat or commit them; enter them only in the Supabase and V
 1. Authentication > Sign In / Providers: Email enabled, "Confirm email" ON.
 2. Authentication > Multi-Factor: TOTP enabled (enroll + verify).
 3. Authentication > URL Configuration: Site URL = your Vercel URL (https://…); add it to Redirect URLs.
-4. SQL Editor: run `supabase/migrations/001_…` to `008_…` in order, then `supabase/seed.sql` (6 drug-safety rules only).
+4. SQL Editor: run `backend/supabase/migrations/001_…` to `008_…` in order, then `backend/supabase/seed.sql` (6 drug-safety rules only).
 5. Gateway secret: generate a random value of at least 32 characters (keep it private), then in the SQL Editor run
    `insert into app.gateway_config(secret_hash) values (encode(extensions.digest('<SECRET>','sha256'),'hex'));`
    Put the same secret in Vercel as AUTH_GATEWAY_SECRET.

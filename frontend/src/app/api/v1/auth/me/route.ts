@@ -1,3 +1,3 @@
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-export { me as GET } from '../../../../../server/auth/routes';
+export { me as GET } from '@backend/server/auth/routes';

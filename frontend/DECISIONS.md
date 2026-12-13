@@ -69,3 +69,12 @@ Run `git remote -v`, `git fetch origin`, and `git branch -r` with the founder's 
 - src/app/api/v1/medicines and appointments/[id]/call (new routes), handlers in server/pharmacy and server/appointments.
 - src/server/config/environment.ts: removed the pre-integration production guard after all gates passed; secret, live-mode, HTTPS-origin and DEV_ checks unchanged.
 - docs/GO-LIVE.md (new) and docs/VERIFICATION-REPORT.md (updated).
+
+## Separate backend/ folder — 2026-12-13
+
+- Moved (git mv, history kept) src/server, src/contracts, supabase/, tests/backend, scripts/verify-backend-overlay.mjs, README-BACKEND.md and backend docs to the repository-root backend/ folder; added backend/.env.example (variable names only; previously never committed because .env* is git-ignored) and backend/eslint.config.mjs (reuses frontend rules).
+- frontend/src/app/api/v1/**/route.ts: the 55 URL entry points stay (Next.js serves routes only from its app folder) and now re-export from `@backend/server/...`.
+- tsconfig.json: `@backend/*` path, backend sources included, the six backend packages mapped to frontend/node_modules.
+- next.config.mjs: experimental.externalDir; `@backend` alias; frontend/node_modules resolution; server build only: `server-only` imported from backend/src resolves to its server build (Next.js does not assign server layers to files outside the app folder, so the client guard threw), and pdfkit stays external (serverExternalPackages does not apply outside the app folder). The client build keeps the server-only guard.
+- package.json: lint also lints backend/; backend test scripts point to ../backend/tests.
+- Verified on the new layout: lint, typecheck, unit 5/5, backend rules 18/18, DB 1/1, static check, production build (55 API routes); against local Supabase with the production server: browser 35/35, API 35/35, 70/70, 14/14, sweep 60/60.

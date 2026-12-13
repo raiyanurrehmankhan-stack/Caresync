@@ -3,12 +3,13 @@ import { resolve, dirname } from 'node:path';
 import assert from 'node:assert/strict';
 const root=resolve(import.meta.dirname,'..');
 function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[resolve(dir,e.name)]);}
-const routes=walk(resolve(root,'src/app/api/v1')).filter(p=>p.endsWith('route.ts'));
+// Route handlers stay in the Next.js app (frontend/); their logic lives in backend/src.
+const routes=walk(resolve(root,'../frontend/src/app/api/v1')).filter(p=>p.endsWith('route.ts'));
 const sql=walk(resolve(root,'supabase/migrations')).map(p=>readFileSync(p,'utf8')).join('\n');
 let methods=0;
 for(const file of routes){const source=readFileSync(file,'utf8');
  for(const match of source.matchAll(/export \{ (\w+) as (GET|POST|PUT|PATCH|DELETE) \} from '([^']+)'/g)){
-  const target=resolve(dirname(file),match[3]+'.ts');assert.ok(existsSync(target),target);
+  const target=match[3].startsWith('@backend/')?resolve(root,'src',match[3].slice(9)+'.ts'):resolve(dirname(file),match[3]+'.ts');assert.ok(existsSync(target),target);
   assert.match(readFileSync(target,'utf8'),new RegExp('export const '+match[1]+'\\b'));methods++;
  }}
 const names=new Set();

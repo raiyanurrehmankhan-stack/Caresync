@@ -3,9 +3,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync,readdirSync } from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
-import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
-const directory=new URL('../../supabase/migrations/',import.meta.url);
+// Packages are installed once, in frontend/node_modules (the app that runs this backend).
+import { createRequire } from 'node:module';
+const fromFrontend = createRequire(new URL('../../frontend/package.json', import.meta.url));
+const { PGlite } = await import(fromFrontend.resolve('@electric-sql/pglite'));
+const { pgcrypto } = await import(fromFrontend.resolve('@electric-sql/pglite/contrib/pgcrypto'));
+const directory=new URL('../supabase/migrations/',import.meta.url);
 test('apply migrations in disposable Postgres and inspect forced RLS',async()=>{
  const db=new PGlite({ extensions: { pgcrypto } });
  try{

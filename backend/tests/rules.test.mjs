@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as a from '../../src/server/appointments/rules.ts';
-import * as p from '../../src/server/prescriptions/rules.ts';
-import * as f from '../../src/server/pharmacy/rules.ts';
-import * as b from '../../src/server/branding/rules.ts';
-import * as r from '../../src/server/reports/rules.ts';
-import * as auth from '../../src/server/auth/permissions.ts';
-import * as video from '../../src/server/video/rules.ts';
+import * as a from '../src/server/appointments/rules.ts';
+import * as p from '../src/server/prescriptions/rules.ts';
+import * as f from '../src/server/pharmacy/rules.ts';
+import * as b from '../src/server/branding/rules.ts';
+import * as r from '../src/server/reports/rules.ts';
+import * as auth from '../src/server/auth/permissions.ts';
+import * as video from '../src/server/video/rules.ts';
 const now = new Date('2026-12-12T15:02:00+05:00');
 const schedule = [{weekday: 6,start:'09:00',end:'17:00',location:'OPD'}];
 const batches = [

@@ -21,13 +21,38 @@
       }
     ],
     "allowJs": true,
-    "incremental": true
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@backend/*": [
+        "../backend/src/*"
+      ],
+      "zod": [
+        "./node_modules/zod"
+      ],
+      "@supabase/ssr": [
+        "./node_modules/@supabase/ssr"
+      ],
+      "@supabase/supabase-js": [
+        "./node_modules/@supabase/supabase-js"
+      ],
+      "next/*": [
+        "./node_modules/next/*"
+      ],
+      "server-only": [
+        "./node_modules/server-only"
+      ],
+      "pdfkit": [
+        "./node_modules/@types/pdfkit"
+      ]
+    }
   },
   "include": [
     "next-env.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
     "tests/**/*.ts",
+    "../backend/src/**/*.ts",
     ".next/types/**/*.ts"
   ],
   "exclude": [
