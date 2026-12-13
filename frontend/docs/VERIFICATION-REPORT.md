@@ -54,11 +54,28 @@ Date: 13 December 2026 · Branch: `backend-v1` (local) · Not deployed, nothing 
 3. Earlier on this branch: CASE inside IF in `002_security.sql`, a type error blocking `next build`, the pdfkit
    bundling crash, and pgcrypto in the PGlite test.
 
+## Frontend integration (live mode) — browser end-to-end, 13 Dec 2026
+
+Live mode (`NEXT_PUBLIC_DATA_MODE=live`) renders `src/live/*` screens backed only by `/api/v1`; the original demo
+remains for mock mode. Playwright drove the real UI against local Supabase, first on `next dev`, then on the
+production build (`next start`, Secure `__Host-` cookies): **35/35 passed both times, 0 server errors, 0 browser
+console errors.** Covered: founder sign-in + TOTP enrolment, empty console, add 2 hospitals, refresh persistence;
+admin invite acceptance + MFA, invite doctor and pharmacist, weekly schedule, branding, PDF report, audit log, real
+counts; doctor and pharmacist invite acceptance + MFA; inventory (3 medicines, valid + expired batches flagged);
+patient self-registration + emailed code, empty home, booking from real slots, persistence after refresh;
+consultation, warfarin + aspirin alert and override block, safe prescription issued; patient sees medicine names +
+QR; pharmacist lookup, expired-batch block, replace batch, wrong code refused, emailed code dispenses, stock 100 → 70,
+PDF report; patient blocked from admin page and other hospital; founder blocked from hospital pages; hospital B admin
+sees 0/0/0; sign-out. API suites re-run afterwards: 35/35, 70/70, 14/14, sweep 60/60.
+
+Fixed during integration (migration 008): doctors had no medicine list (`care_medicines`); `care_call` returned any
+appointment's video room (ownership check added); prescriptions lacked medicine names; pharmacy daily report failed
+("result" ambiguous). Deployment guard removed; all other production configuration checks kept.
+
 ## Not verified (implemented or missing, but not proven)
 
-- **Frontend screens are not connected to the backend.** In live mode the browser made 0 API calls; the screen still
-  showed the demo bar, "Switch role", fictional hospitals, the founder's name and "99.98%". Records created through
-  the API do not appear on screen. Empty-state screens, founder sign-in page and real login UI do not exist yet.
+- Live Supabase project and Vercel deployment (no access from this session; see docs/GO-LIVE.md).
+- Real Resend delivery; email-confirmation and password-recovery links (no recovery page yet).
 - Real email delivery (Resend), email-confirmation and recovery links, invite emails to real inboxes.
 - Hosted Supabase project and Vercel deployment; production guard intentionally still on.
 - Logo upload/storage, prescription PDF/QR, pharmacy labels, video call endpoint, stored reports/download,

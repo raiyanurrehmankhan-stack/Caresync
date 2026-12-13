@@ -37,3 +37,4 @@ export const addMedicine=route({roles:pharmacist,status:201,schema:z.object({gen
  handler:(i,{client})=>rpc(client,'care_add_medicine',{p_generic:i.genericName,p_brand:i.brandName,p_strength:i.strength})});
 export const addBatch=route({roles:pharmacist,status:201,schema:z.object({medicineId:uuid,batchNo:text(100),expiryMonth:z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),quantity:z.number().int().min(0).max(10000000),shelf:text(100),unitPricePaisa:z.number().int().min(0).max(1000000000)}).strict(),
  handler:(i,{client})=>rpc(client,'care_add_batch',{p_medicine:i.medicineId,p_batch:i.batchNo,p_month:i.expiryMonth+'-01',p_quantity:i.quantity,p_shelf:i.shelf,p_price:i.unitPricePaisa})});
+export const catalogue=route({roles:['doctor','pharmacist'],schema:empty,handler:(_i,{client})=>rpc(client,'care_medicines')});

@@ -1,12 +1,9 @@
 import 'server-only';
 import { dataMode } from '../auth/permissions';
 export function configuration() {
-  // This independent overlay has not passed database or current-frontend integration gates.
-  // Do not remove this guard until the actual checkout passes all acceptance tests.
+  // The pre-integration deployment guard was removed after database, API and UI end-to-end gates passed
+  // on local Supabase (docs/VERIFICATION-REPORT.md). Production still requires every check below.
   const nodeEnv: string = process.env.NODE_ENV ?? '';
-  if (nodeEnv === 'production' || process.env.VERCEL === '1') {
-    throw new Error('CareSync backend overlay requires integration and security verification before deployment.');
-  }
   const mode = dataMode(process.env);
   const required = ['NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_ANON_KEY','APP_ORIGIN',
     'AUTH_GATEWAY_SECRET','OTP_PEPPER','MAIL_API_KEY','MAIL_FROM','CRON_SECRET','SUPABASE_SERVICE_ROLE_KEY'] as const;

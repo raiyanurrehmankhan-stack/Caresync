@@ -60,3 +60,12 @@ Run `git remote -v`, `git fetch origin`, and `git branch -r` with the founder's 
 - supabase/migrations/002_security.sql: on real Supabase every booking, prescription and pharmacy RPC failed ("permission denied for schema auth") because app.audit() (security invoker) called auth.uid() as caresync_runtime, and Supabase silently ignores granting auth schema USAGE to it → added definer helper app.uid() and used it in app.audit().
 - supabase/migrations/006_admin_reports.sql: every staff invite failed ("permission denied for schema app") because care_invite took an app.role parameter that PostgREST cannot cast for authenticated users → parameter is now text, cast to app.role inside after the existing validation; grants updated.
 - docs/VERIFICATION-REPORT.md (new): results of the end-to-end run (177/177 checks, 58/58 routes, 0 server errors) and what remains unverified.
+
+## Live frontend integration — 2026-12-13
+
+- src/live/api.ts, common.tsx, live-app.tsx, live-care.tsx, live-pharmacy.tsx, live-ops.tsx (new): live-mode screens for all five roles using only same-origin /api/v1 (CSRF, cookies; no Supabase keys in the browser), existing UI components and CSS, real data, loading/error/empty states. No fictional content in live mode.
+- src/app/[[...path]]/page.tsx: renders LiveApp when NEXT_PUBLIC_DATA_MODE=live, otherwise the original demo App (kept unchanged for local/offline use).
+- supabase/migrations/008_medicine_catalogue.sql (new): care_medicines (doctor/pharmacist, own hospital, names only); care_call ownership + hospital check (previously any appointment id returned a room token); medicine names on prescription items via runtime-only helper app.medicine_label; care_report_data "result" ambiguity fix (pharmacy daily report always failed).
+- src/app/api/v1/medicines and appointments/[id]/call (new routes), handlers in server/pharmacy and server/appointments.
+- src/server/config/environment.ts: removed the pre-integration production guard after all gates passed; secret, live-mode, HTTPS-origin and DEV_ checks unchanged.
+- docs/GO-LIVE.md (new) and docs/VERIFICATION-REPORT.md (updated).

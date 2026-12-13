@@ -11,3 +11,4 @@ export const slots=route({roles:['patient','doctor','hospital_admin'],schema:z.o
 export const cancel=route({roles:['patient'],schema:empty,handler:(_i,{client,params})=>rpc(client,'care_cancel_appointment',{p_id:id(params)})});
 export const consultation=route({roles:['doctor'],schema:empty,handler:(_i,{client,params})=>rpc(client,'care_consultation',{p_id:id(params,'appointmentId'),p_complete:false})});
 export const complete=route({roles:['doctor'],schema:empty,handler:(_i,{client,params})=>rpc(client,'care_consultation',{p_id:id(params,'appointmentId'),p_complete:true})});
+export const call=route({roles:['doctor','patient'],schema:empty,handler:(_i,{client,params})=>rpc(client,'care_call',{p_id:id(params)})});
