@@ -18,3 +18,6 @@ Thumbs.db
 *~
 *.log
 .cache/
+
+# Local safety backup, not part of the project package
+src-backup/

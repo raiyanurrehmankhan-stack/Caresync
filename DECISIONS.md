@@ -40,3 +40,5 @@ Run `git remote -v`, `git fetch origin`, and `git branch -r` with the founder's 
 
 - src/features/app.tsx line 96: unused setState updater argument `s` failed @typescript-eslint/no-unused-vars during `next build` → renamed to `_s`; no behaviour change.
 - src/features/clinical.tsx line 61 (col 1617): unused map index `i` in the dispensing queue `.map((q, i) => …)` failed the same rule → renamed to `_i`; the separate `i` used inside the preceding `.filter` callback is untouched; no behaviour change.
+- src-backup/ (new): safety copy of src was requested before changes → restored the unmodified src from the initial commit (71a80f4), since the two renames were already committed; added `src-backup/` to .gitignore so it is never committed or packaged (it is already outside tsconfig, ESLint and Next lint scope).
+- next.config.mjs: Next warned about multiple lockfiles when parent folders hold a package-lock.json → set `outputFileTracingRoot` to the project folder via `dirname(fileURLToPath(import.meta.url))` (ESM form); existing security headers unchanged.
