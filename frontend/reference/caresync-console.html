@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CareSync Platform Console</title>
+<meta name="claude:search" content="Owner dashboard for CareSync, a multi-hospital SaaS platform. Lists connected hospitals with logos, status, doctors and plan, and lets the owner add a hospital whose colour theme is detected from its logo. Light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#F4F7F5;--panel:#fff;--border:#DDE5E0;--text:#14201B;--muted:#5D6B64;--accent:#2F6F5E;--ink:#fff;--ok:#1F6B58;--okb:#E3F1EC;--wr:#7A5410;--wrb:#FBF3DF;--pa:#5D6B64;--pab:#EDF0EE;color-scheme:light;
+--sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1316;--panel:#161B1F;--border:#262D35;--text:#E6E9EC;--muted:#8E99A3;--accent:#D9BE8C;--ink:#14110B;--ok:#7FD1B0;--okb:#13281F;--wr:#D9BE8C;--wrb:#2A2416;--pab:#1E252B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1316;--panel:#161B1F;--border:#262D35;--text:#E6E9EC;--muted:#8E99A3;--accent:#D9BE8C;--ink:#14110B;--ok:#7FD1B0;--okb:#13281F;--wr:#D9BE8C;--wrb:#2A2416;--pab:#1E252B;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 14px/1.45 var(--sans);min-height:100vh}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{display:flex;align-items:center;gap:16px;padding:16px 32px;border-bottom:1px solid var(--border);background:var(--panel);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:var(--accent)}
+.logo svg{width:40px;height:40px}
+.logo b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--text);line-height:1.1}
+.logo span{color:var(--muted);font-size:13px}
+.sp{flex:1}
+.who{color:var(--muted)}.who b{color:var(--text);font-weight:500}
+.seg{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 12px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.btn{border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:7px 14px;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:500}
+.btn.sm{padding:4px 12px}
+main{padding:24px 32px;max-width:1280px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px}
+.stat{padding:16px}.stat small{color:var(--muted)}.stat b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;margin:4px 0;font-variant-numeric:tabular-nums}
+.lay{display:grid;grid-template-columns:1fr 280px;gap:16px;align-items:start}
+.th{display:flex;gap:16px;align-items:center;padding:16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.th h2{margin:0;font-size:16px;font-weight:600}.th small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.th input{margin-left:auto;padding:7px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);min-width:200px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:10px 16px;border-bottom:1px solid var(--border)}
+td{padding:12px 16px;border-bottom:1px solid var(--border)}tr:last-child td{border:0}
+td.n{font-variant-numeric:tabular-nums}
+.hn{display:flex;align-items:center;gap:12px;font-weight:500}
+.hn img,.hn i{width:36px;height:36px;border-radius:8px;object-fit:contain;flex:none}
+.hn i{display:grid;place-items:center;background:var(--pab);color:var(--muted);font-style:normal;font-weight:600}
+.tag{font-size:12px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.tag.a{background:var(--okb);color:var(--ok)}.tag.s{background:var(--wrb);color:var(--wr)}.tag.p{background:var(--pab);color:var(--muted)}
+.health{padding:16px}.health h3{margin:0 0 10px;font-size:14px}
+.health div{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted)}.health div span+span{color:var(--text)}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;justify-content:flex-end;z-index:20}
+.sheet[hidden]{display:none}
+.panel{width:min(520px,100%);background:var(--bg);border-left:1px solid var(--border);padding:24px;overflow-y:auto;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.panel h2{margin:0 0 4px;font-size:18px}.panel>p{margin:0 0 20px;color:var(--muted)}
+.fld{margin-bottom:16px}.fld label,.fld h4{display:block;font-weight:500;margin:0 0 6px;font-size:13px}
+.fld input[type=text]{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel)}
+.drop{display:block;border:1px dashed var(--border);border-radius:8px;padding:14px;text-align:center;color:var(--muted);cursor:pointer;background:var(--panel)}
+.drop:hover{border-color:var(--accent)}.drop input{display:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{width:40px;height:40px;border-radius:8px;border:1px solid var(--border)}.sw[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
+.hex{font-family:var(--mono);width:110px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel)}
+.msg{color:var(--muted);font-size:12px;margin:6px 0 0}
+.pvs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv{background:var(--b);color:var(--t);border:1px solid var(--d);border-radius:10px;padding:10px;font-size:12px}
+.pv .h{display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:8px}
+.pv .h img,.pv .h i{width:20px;height:20px;object-fit:contain;border-radius:4px;background:var(--a);display:inline-block}
+.pv .c{background:var(--p);border:1px solid var(--d);border-radius:8px;padding:8px;margin-bottom:8px}
+.pv .c u{display:block;height:6px;width:70%;background:var(--d);border-radius:3px;margin-bottom:6px;text-decoration:none}
+.pv .bt{display:inline-block;background:var(--a);color:var(--k);padding:3px 10px;border-radius:6px;font-weight:500}
+.pv .ch{display:inline-block;color:var(--a);border:1px solid var(--a);padding:1px 8px;border-radius:999px;margin-left:6px}
+.acts{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.show{opacity:1}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}.lay{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h12v10h10v12H26v10H14V26H4V14h10z"/></svg><div><b>CareSync</b><span>One platform, many hospitals</span></div></div>
+<span class="sp"></span>
+<span class="who">Raiyan ur Rehman Khan, <b>Founder</b></span>
+<div class="seg" role="group" aria-label="Theme"><button id="tL" aria-pressed="true">Light</button><button id="tD" aria-pressed="false">Dark</button></div>
+<button class="btn pri" id="add">Add hospital</button>
+</header>
+<main>
+<section class="stats" id="stats" aria-label="Summary"></section>
+<div class="lay">
+<section class="card">
+<div class="th"><h2>Connected hospitals<small id="sub"></small></h2><input id="q" type="search" placeholder="Search hospital or city" aria-label="Search hospitals"></div>
+<div class="tw"><table><thead><tr><th>Hospital</th><th>City</th><th>Status</th><th>Doctors</th><th>Plan</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="empty" id="none" hidden>No hospital matches your search.</div>
+</section>
+<aside class="card health"><h3>System health</h3><div><span>Uptime</span><span>99.9%</span></div><div><span>Last backup</span><span>12 Dec 2026, 15:00</span></div><div><span>Status</span><span>Operational</span></div><div><span>Patient data</span><span>Not visible here</span></div></aside>
+</div>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pt">
+<h2 id="pt">Add a hospital</h2><p>Upload the hospital’s logo. CareSync detects its colours and previews the app in both themes.</p>
+<div class="fld"><label for="nm">Hospital name</label><input type="text" id="nm" placeholder="e.g. Meher Medical Centre"></div>
+<div class="fld"><label for="ct">City</label><input type="text" id="ct" placeholder="e.g. Karachi"></div>
+<div class="fld"><h4>Logo</h4><label class="drop"><input type="file" id="file" accept="image/*">Choose a logo image (PNG, JPG, SVG)</label></div>
+<div class="fld"><h4>Detected colours</h4><div class="row" id="sws"></div><div class="row" style="margin-top:10px"><input class="hex" id="hex" value="#2F6F5E" maxlength="7" aria-label="Accent colour hex"></div><p class="msg" id="dm">Default CareSync colours are used until a logo is added.</p></div>
+<div class="fld"><h4>Preview</h4><div class="pvs"><div class="pv" id="pL"></div><div class="pv" id="pD"></div></div></div>
+<div class="acts"><button class="btn" id="cancel">Cancel</button><div class="row"><button class="btn" id="reset">Reset to default</button><button class="btn pri" id="fin">Finalize and add</button></div></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const OPEN='https://claude.ai/artifact/3hQj3P4cV2fhJAQpoAfd9c';
+const mk=(c,s)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">${s.replace(/C/g,c)}</svg>`);
+const H=[
+{n:'Meher Medical Centre',c:'Karachi',s:'a',d:24,p:'Enterprise',l:mk('#0C5A4E','<g fill="none" stroke="C" stroke-width="6"><circle cx="48" cy="33" r="17"/><circle cx="48" cy="63" r="17"/><circle cx="33" cy="48" r="17"/><circle cx="63" cy="48" r="17"/></g>')},
+{n:'Noor Women’s Hospital',c:'Lahore',s:'a',d:18,p:'Standard',l:mk('#D9A93E','<circle cx="48" cy="48" r="38" fill="C"/>')},
+{n:'Al Shams Clinic',c:'Islamabad',s:'a',d:9,p:'Starter',l:mk('#2F6FD0','<path d="M36 12h24v24h24v24H60v24H36V60H12V36h24z" fill="C"/>')},
+{n:'Rehmat Family Hospital',c:'Karachi',s:'s',d:6,p:'Standard',l:mk('#E0713B','<path d="M48 8l35 20v40L48 88 13 68V28z" fill="C"/>')},
+{n:'Zameen Care Hospital',c:'Multan',s:'a',d:22,p:'Enterprise',l:mk('#2E7A60','<rect x="12" y="12" width="72" height="72" rx="6" fill="C"/>')},
+{n:'Saffa Children’s Clinic',c:'Peshawar',s:'p',d:5,p:'Starter',l:mk('#2BA6B8','<path d="M48 10l40 74H8z" fill="C"/>')}];
+const ST={a:'Active',s:'Setting up',p:'Paused'};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2400)}
+function render(){
+const q=$('q').value.trim().toLowerCase(),list=H.filter(h=>(h.n+' '+h.c).toLowerCase().includes(q));
+$('rows').innerHTML=list.map(h=>`<tr><td><div class="hn">${h.l?`<img src="${h.l}" alt="">`:`<i>${h.n[0]}</i>`}${h.n}</div></td><td>${h.c||'-'}</td><td><span class="tag ${h.s}">${ST[h.s]}</span></td><td class="n">${h.d}</td><td>${h.p}</td><td style="text-align:right"><a class="btn sm" href="${OPEN}" target="_blank" rel="noopener">Open</a></td></tr>`).join('');
+$('none').hidden=list.length>0;
+const docs=H.reduce((a,h)=>a+h.d,0),cities=new Set(H.map(h=>h.c).filter(Boolean)).size;
+$('sub').textContent=H.length+' hospitals on the platform';
+$('stats').innerHTML=[['Hospitals connected',H.length,'Across '+cities+' cities'],['Doctors',docs,'Active practitioners'],['Appointments today',412,'Refreshed 2 minutes ago'],['Prescriptions today',267,'Issued and dispensed']].map(s=>`<div class="card stat"><small>${s[0]}</small><b>${s[1]}</b><small>${s[2]}</small></div>`).join('')}
+$('q').oninput=render;
+
+/* theme */
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);$('tL').setAttribute('aria-pressed',t==='light');$('tD').setAttribute('aria-pressed',t==='dark')}
+$('tL').onclick=()=>setTheme('light');$('tD').onclick=()=>setTheme('dark');
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+
+/* colour tools */
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
+function hsl2hex(h,s,l){h=((h%360)+360)%360;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return'#'+[f(0),f(8),f(4)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+const hex2rgb=x=>{const n=parseInt(x.slice(1),16);return[n>>16,n>>8&255,n&255]};
+const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function extract(img){const S=64,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,S,S);let d;try{d=x.getImageData(0,0,S,S).data}catch(e){return[]}
+const bk={};for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const[h,s,l]=rgb2hsl(d[i],d[i+1],d[i+2]);if(s<.2||l>.93||l<.08)continue;const k=(d[i]>>5)+'-'+(d[i+1]>>5)+'-'+(d[i+2]>>5),o=bk[k]||(bk[k]={n:0,r:0,g:0,b:0,w:0});o.n++;o.r+=d[i];o.g+=d[i+1];o.b+=d[i+2];o.w+=1+s}
+const out=[];for(const o of Object.values(bk).sort((a,b)=>b.w-a.w)){const hh=rgb2hsl(o.r/o.n,o.g/o.n,o.b/o.n)[0];if(out.every(p=>{const dh=Math.abs(p.h-hh);return Math.min(dh,360-dh)>28})){out.push({h:hh,hex:'#'+[o.r,o.g,o.b].map(v=>Math.round(v/o.n).toString(16).padStart(2,'0')).join('')});if(out.length===3)break}}
+return out.map(o=>o.hex)}
+
+/* add hospital panel */
+const DEF='#2F6F5E';let brand=DEF,logo=null,lname='';
+function pv(el,mode){const[r,g,b]=hex2rgb(brand);let[h,s,l]=rgb2hsl(r,g,b);s=clamp(s,.2,.7);let a,v;
+if(mode==='dark'){a=hsl2hex(h,Math.min(s,.55),clamp(l,.64,.74));v=[hsl2hex(h,.16,.075),hsl2hex(h,.14,.105),hsl2hex(h,.15,.91),hsl2hex(h,.12,.19),hsl2hex(h,.35,.08)]}
+else{let L=Math.min(l,.5);a=hsl2hex(h,s,L);while(contrast(hex2rgb(a),[255,255,255])<4.5&&L>.12){L-=.02;a=hsl2hex(h,s,L)}v=[hsl2hex(h,.2,.96),'#ffffff',hsl2hex(h,.3,.1),hsl2hex(h,.14,.88),'#ffffff']}
+el.style.cssText=`--b:${v[0]};--p:${v[1]};--t:${v[2]};--d:${v[3]};--k:${v[4]};--a:${a}`;
+el.innerHTML=`<div class="h">${logo?`<img src="${logo}" alt="">`:'<i></i>'}<span>${$('nm').value||'Your hospital'}</span></div><div class="c"><u></u><u style="width:45%"></u></div><span class="bt">Book</span><span class="ch">Active</span><div style="margin-top:6px;opacity:.7">${mode==='dark'?'Dark':'Light'} theme</div>`}
+function paint(){pv($('pL'),'light');pv($('pD'),'dark')}
+function sws(cols,msg){$('sws').innerHTML=cols.map(c=>`<button class="sw" style="background:${c}" data-c="${c}" aria-label="Use ${c}" aria-pressed="${c===brand}"></button>`).join('');document.querySelectorAll('#sws .sw').forEach(b=>b.onclick=()=>pick(b.dataset.c));$('dm').textContent=msg}
+function pick(c){brand=c;$('hex').value=c.toUpperCase();document.querySelectorAll('#sws .sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));paint()}
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{logo=r.result;const cols=extract(img);if(!$('nm').value)$('nm').value=f.name.replace(/\.[^.]+$/,'').slice(0,28);if(cols.length){sws(cols,'Detected from the logo. Tap another colour to switch.');pick(cols[0])}else{sws([],'No strong colour found. Type a hex colour above.');paint()}};img.src=r.result};r.readAsDataURL(f)};
+$('hex').onchange=e=>{let v=e.target.value.trim();if(!v.startsWith('#'))v='#'+v;if(/^#[0-9a-fA-F]{6}$/.test(v))pick(v);else toast('Enter a 6-digit hex colour')};
+$('nm').oninput=paint;
+function open(){$('sheet').hidden=false;$('nm').focus()}
+function close(){$('sheet').hidden=true}
+function clear(){logo=null;brand=DEF;$('nm').value='';$('ct').value='';$('file').value='';$('hex').value=DEF;$('sws').innerHTML='';$('dm').textContent='Default CareSync colours are used until a logo is added.';paint()}
+$('add').onclick=()=>{clear();open()};$('cancel').onclick=close;
+$('sheet').onclick=e=>{if(e.target===$('sheet'))close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('reset').onclick=()=>{const n=$('nm').value,c=$('ct').value;clear();$('nm').value=n;$('ct').value=c;paint();toast('Default theme restored')};
+$('fin').onclick=()=>{const n=$('nm').value.trim();if(!n){toast('Enter the hospital name first');$('nm').focus();return}
+H.unshift({n:n,c:$('ct').value.trim(),s:'s',d:0,p:'Starter',l:logo});close();render();toast('Hospital added')};
+render();paint();
+</script>
+</body>
+</html>

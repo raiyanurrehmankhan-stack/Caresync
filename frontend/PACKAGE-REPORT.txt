@@ -1,0 +1,78 @@
+CARESYNC PACKAGE REPORT — 2026-12-13
+Status: repaired and packaged existing frontend; full release verification BLOCKED, not GitHub-ready certification.
+
+ZIP: /mnt/data/CareSync-GitHub-Ready.zip
+Size: 25,645,076 bytes (24.46 MiB)
+Files: 85; ZIP entries including directories: 108
+SHA-256: 1473049c2120401b51c873e8630ca42889e1fe445b74c9943f227cbdef346144
+Parent copy: /mnt/data/work/CareSync-GitHub-Ready.zip (identical)
+Backup retained: /mnt/data/work/CareSync-backup-2026-12-13 (created before edits; excludes .git, node_modules, .next)
+The user's physical Desktop is not accessible. Download the ZIP and report from the chat and save them on Desktop.
+
+INCLUDED
+Single root: caresync-frontend/
+Folders: design (13 existing assets plus 12 original JPEGs), docs, preview, public, reference, scripts, src, tests.
+Important files: OPEN-WEB-APP.html, package.json, README.md, CLAUDE.md, DECISIONS.md, START-HERE.txt, TESTING.md, PUSH-TO-GITHUB.txt, PROJECT-STRUCTURE.txt, .gitignore, .env.example, next.config.mjs, tsconfig.json, eslint.config.mjs, postcss.config.mjs, playwright.config.ts, vitest.config.ts.
+Original specification PDF (byte-identical to the PDF in files.zip), SVG brand marks, both reference HTML demos, all 12 original uploaded JPEGs and the existing pharmacy image preserved. Full directory/file inventory is PROJECT-STRUCTURE.txt.
+Framework: Next.js 15.5 App Router, React 19.1, TypeScript, CSS, Lucide, QRCode, declared Tailwind 4/PostCSS, TanStack Query, Zustand, React Hook Form, Zod, Radix; Vitest, Playwright, ESLint, Prettier. Offline preview uses original bundled React/ReactDOM 16 and QR vendor with license notices. No new frontend or redesign. No dependency versions changed.
+
+CHECKS
+PASS — audit: inventory, config/import review, original assets, backup and two source fixes; not full framework acceptance.
+FAIL/BLOCKED — HTML over file://: Chromium administrator policy returned ERR_BLOCKED_BY_ADMINISTRATOR on original and extracted copies.
+PASS — alternate offline browser HTML-content checks on both original and extracted previews: navigation, light/dark, SVG logo detection, hospital add, dispensing/replacement/OTP, reports, QR/PDF, booking, consultation, mobile; zero console/page errors. Not equivalent to direct file URL.
+FAIL/BLOCKED — format: Prettier missing.
+FAIL/BLOCKED — lint: ESLint missing.
+FAIL/BLOCKED — typecheck: React/Next and other dependencies/types unavailable. Two concrete source errors fixed.
+FAIL/BLOCKED — test: Vitest missing.
+FAIL/BLOCKED — build: Next.js missing.
+PASS — supplemental strict business/service TypeScript compilation and five equivalent Node assertion groups (not Vitest).
+PASS (limited) — secret scan: no unexpected credential-pattern hits in packaged text/code/PDF text; no real .env. Original attribution and fictional demo fixtures preserved; no claim of binary-image or personal-data provenance verification.
+PASS — zip unpack test: CRC, exact staging/extracted file bytes and archive integrity.
+PASS — forward-slash paths: all entries under one root, no backslashes.
+PASS — exclusions: no node_modules, .next, .git, out, coverage, test-results, playwright-report, real .env, logs, build caches or recognized secret files.
+FAIL — required-files check: package-lock.json missing; all other required items present.
+FAIL/BLOCKED — npm ci on fresh extraction: missing lockfile. Registry DNS and cache failures prevented lock generation. No fake lockfile supplied.
+PASS — preview:build using global TypeScript and packaged vendor files; no dependency on external files at preview runtime.
+
+PROBLEMS FIXED (one line each)
+1. Missing root HTML and startup guide in full working tree — recovered originals and updated guide.
+2. Preview generator needed machine-specific vendor paths — bundled existing runtimes/QR source, added reproducible build and regenerated HTML/JS/CSS.
+3. Duplicate Hospital icon/type identifier — renamed type import alias to HospitalRecord.
+4. Booking state narrowed to null — explicitly typed nullable slot.
+5. Full-resolution reference images and original logo mockup missing — recovered all 12 originals without replacing existing design assets.
+6. Empty public directory lost in Git — added tracking marker.
+7. Missing OS/editor/log/cache exclusions — expanded .gitignore.
+8. No repeatable file URL verifier — added script and npm command.
+9. Clean archive documentation and push instructions incomplete — updated documentation and added exact safe commands and full inventory.
+
+EXISTING FILES MODIFIED
+.gitignore — extra ignore rules.
+CLAUDE.md — audit current status and continuation.
+DECISIONS.md — one-line audit fixes and limitations.
+README.md — preview, install, test, folder map and Git instructions.
+TESTING.md — current verified versus blocked checks.
+package.json — preview:build and preview:test scripts; original dependencies unchanged.
+preview/index.html — regenerated offline entry using local relative CSS/JS.
+scripts/build-preview.cjs — default bundled vendor paths and generation of both preview formats.
+src/components/ui/ui.tsx — resolve duplicate Hospital identifier.
+src/features/patient.tsx — correct nullable booking state type.
+All other existing files preserved. New files include original reference images, root HTML, preview runtime assets, QR source, public marker, verifier, start/push instructions and structure inventory.
+
+NOT FIXED / RECOVERED
+- package-lock.json: missing from all accessible original project copies; npm registry unreachable and cache incomplete.
+- Full quality gate and fresh npm ci: blocked by missing dependencies/lockfile; not certified.
+- Direct file URL: environment policy blocked browser; alternate content tests passed.
+- GitHub: DNS failed; push not completed.
+- User Desktop: not accessible from isolated workspace. Earlier mock/production limitations remain as documented in DECISIONS.md.
+
+GIT
+Local commit c4b4b2c on main; clean working tree. Push pending — PUSH-TO-GITHUB.txt. Existing origin used; no force push or new remote. ZIP excludes .git intentionally.
+
+HOW TO EXTRACT AND PUSH
+1. Download ZIP, right-click Extract All, open caresync-frontend.
+2. Install Node.js 22; generate genuine lockfile with npm install --package-lock-only, then npm ci.
+3. Run npm run format, npm run lint, npm run typecheck, npm test, npm run build; install Playwright Chromium and run npm run preview:test and npm run test:e2e. Fix any remaining errors before release.
+4. Clone the existing GitHub repository, switch to main and copy extracted contents into the clone without deleting remote files or overwriting .git. Follow PUSH-TO-GITHUB.txt; review changes and commit.
+5. Run git push -u origin main; if rejected, inspect/merge existing history, never force-push.
+
+DOUBLE-CLICK: OPEN-WEB-APP.html (self-contained offline mock frontend; direct file URL test must still be run on your computer).

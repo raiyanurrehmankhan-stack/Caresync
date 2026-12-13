@@ -1,0 +1,8 @@
+CareSync frontend — start here
+1. Extract the complete ZIP. Double-click OPEN-WEB-APP.html to open the offline demo. No server or installation is needed by this file. Alternatively use preview/index.html, keeping its adjacent files together.
+2. Open the caresync-frontend folder in VS Code. Install Node.js 22 and npm.
+3. A network connection is required to generate the missing lockfile: npm install --package-lock-only
+4. Run npm ci, then npm run dev. Open http://localhost:3000.
+5. Run npm run format, npm run lint, npm run typecheck, npm test, npm run build. Install Chromium with npx playwright install chromium; run npm run preview:test and npm run test:e2e.
+6. See TESTING.md for actual verified and blocked checks, and PUSH-TO-GITHUB.txt for safe Git commands.
+This is a mock frontend, not a live clinical service. Do not enter real patient data. GitHub push and framework release checks remain pending.

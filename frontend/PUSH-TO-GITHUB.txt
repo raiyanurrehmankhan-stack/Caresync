@@ -1,0 +1,29 @@
+Push pending — origin is already configured in the working repository, but the ZIP intentionally excludes .git.
+Do not force-push, put credentials in files, or overwrite existing remote work. Authenticate using GitHub CLI, Git Credential Manager or SSH on your computer.
+
+A. If using the original Git working tree (with .git):
+  git status
+  git remote -v
+  git fetch origin
+  git branch -r
+  git push -u origin main
+If main is rejected, stop and inspect/merge the existing history; never force-push.
+
+B. If using only the extracted ZIP:
+  git clone https://github.com/raiyanurrehmankhan-stack/Caresync.git CareSync-github
+  cd CareSync-github
+  git switch main
+Copy the CONTENTS of the extracted caresync-frontend folder into this clone, preserving .git and unrelated remote files. Review differences before staging. Generate the lockfile and verify all checks first:
+  npm install --package-lock-only
+  npm ci
+  npm run format
+  npm run lint
+  npm run typecheck
+  npm test
+  npm run build
+  git status
+  git add --all
+  git diff --cached --stat
+  git commit -m "fix: audit and package existing CareSync frontend"
+  git push -u origin main
+If the remote has no main branch, inspect its default branch and history first; for an empty clone use git switch -c main before copying. Resolve conflicts without force pushing. Do not publish clinical data or credentials.

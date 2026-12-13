@@ -1,0 +1,110 @@
+Project structure (excluding .git, node_modules, .next and caches)
+.
+./.env.example
+./.gitignore
+./CLAUDE.md
+./DECISIONS.md
+./OPEN-WEB-APP.html
+./PROJECT-STRUCTURE.txt
+./PUSH-TO-GITHUB.txt
+./README.md
+./START-HERE.txt
+./TESTING.md
+./design
+./design/Add_a_hospital.jpeg
+./design/Book_an_appointment.jpeg
+./design/Branding_settings.jpeg
+./design/CareSync_mark_dark.svg
+./design/CareSync_mark_light.svg
+./design/Daily_reports.jpeg
+./design/Doctor_consultation_and_prescription.jpeg
+./design/Mobile.jpeg
+./design/Patient_home.jpeg
+./design/Pharmacy_dispensing.png
+./design/Platform_console.jpeg
+./design/Prescription_detail.jpeg
+./design/Staff_login_with_two-factor.jpeg
+./design/Video_consultation.jpeg
+./design/original-references
+./design/original-references/Add a hospital.jpeg
+./design/original-references/Book an appointment.jpeg
+./design/original-references/Branding settings.jpeg
+./design/original-references/CareSync logo.jpeg
+./design/original-references/Daily reports.jpeg
+./design/original-references/Doctor consultation and prescription.jpeg
+./design/original-references/Mobile.jpeg
+./design/original-references/Patient home.jpeg
+./design/original-references/Platform console.jpeg
+./design/original-references/Prescription detail.jpeg
+./design/original-references/Staff login with two-factor.jpeg
+./design/original-references/Video consultation.jpeg
+./docs
+./docs/CareSync_Frontend_Spec.pdf
+./eslint.config.mjs
+./next.config.mjs
+./package.json
+./playwright.config.ts
+./postcss.config.mjs
+./preview
+./preview/QR-LICENSE.txt
+./preview/THIRD-PARTY-NOTICES.txt
+./preview/app.js
+./preview/index.html
+./preview/react-dom.js
+./preview/react.js
+./preview/styles.css
+./preview/vendor
+./preview/vendor/QRCode
+./preview/vendor/QRCode/QR8bitByte.js
+./preview/vendor/QRCode/QRBitBuffer.js
+./preview/vendor/QRCode/QRErrorCorrectLevel.js
+./preview/vendor/QRCode/QRMaskPattern.js
+./preview/vendor/QRCode/QRMath.js
+./preview/vendor/QRCode/QRMode.js
+./preview/vendor/QRCode/QRPolynomial.js
+./preview/vendor/QRCode/QRRSBlock.js
+./preview/vendor/QRCode/QRUtil.js
+./preview/vendor/QRCode/index.js
+./public
+./public/.gitkeep
+./reference
+./reference/caresync-console.html
+./reference/caresync-pharmacy.html
+./scripts
+./scripts/build-preview.cjs
+./scripts/verify-preview.cjs
+./src
+./src/app
+./src/app/[[...path]]
+./src/app/[[...path]]/page.tsx
+./src/app/globals.css
+./src/app/icon.svg
+./src/app/layout.tsx
+./src/components
+./src/components/brand
+./src/components/brand/caresync-logo.tsx
+./src/components/ui
+./src/components/ui/ui.tsx
+./src/features
+./src/features/app.tsx
+./src/features/clinical.tsx
+./src/features/console.tsx
+./src/features/other.tsx
+./src/features/patient.tsx
+./src/lib
+./src/lib/brand
+./src/lib/brand/colour.ts
+./src/lib/pharmacy
+./src/lib/pharmacy/rules.ts
+./src/messages
+./src/middleware.ts
+./src/mock
+./src/mock/seed.ts
+./src/mock/services.ts
+./src/services
+./src/services/types.ts
+./tests
+./tests/rules.test.ts
+./tests/workflows.spec.ts
+./tsconfig.json
+./vitest.config.ts

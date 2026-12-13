@@ -1,0 +1,23 @@
+node_modules/
+.next/
+.env*
+!.env.example
+out/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+.vscode/
+*.tsbuildinfo
+
+# OS/editor files and logs
+Thumbs.db
+.idea/
+*.swp
+*.swo
+*~
+*.log
+.cache/
+
+# Local safety backup, not part of the project package
+src-backup/
