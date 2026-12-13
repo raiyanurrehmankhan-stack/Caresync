@@ -54,3 +54,12 @@ Run `git remote -v`, `git fetch origin`, and `git branch -r` with the founder's 
 - src/middleware.ts: CSP had no connect-src, so the browser would block Supabase → added connect-src 'self' plus the Supabase https/wss origin; response now comes from updateSession; nonce and every other CSP directive unchanged.
 - .env.example: added the two public Supabase variable names (empty) and a commented, server-only SUPABASE_SECRET_KEY note. Values live only in the Git-ignored .env.local and in Vercel.
 - Not done by design: no admin/secret-key client, no tables, no RLS policies, no screens wired to Supabase, no real login — pending schema approval.
+
+## Database schema v1 (drafted and tested, not applied) — 2026-12-13
+
+- supabase/migrations/20261213120000_initial_schema.sql (new, repository root): 15 tables (hospitals, profiles, platform_owners, memberships, doctors, doctor_schedules, patients, appointments, medicines, stock_batches, prescriptions, prescription_items, dispensings, dispensing_items, audit_log), RLS on every table, deny-by-default grants, and permission-checked functions for console counts, hospital creation/status, admin grants, branding/settings, issuing, lookup by code, dispensing and audit logging.
+- Server-controlled values: RX codes (crypto random, spec 9), draft status, validity cap, catalogue prices, dispensed quantities, totals and stock decrements; double booking blocked by a unique index; quantities and colours validated by CHECK constraints.
+- Blocked dispensing returns {"blocked":"expired_batch"} instead of raising, so the blocked attempt stays in the audit log for the daily report.
+- supabase/tests/ (new, test only): Supabase stub plus 58 role-by-role security checks; all passed on local PostgreSQL 16.
+- supabase/README.md (new): how to apply the migration, make the founder platform owner, and run the tests.
+- Not applied to the live Supabase project; the app still uses mock data.
