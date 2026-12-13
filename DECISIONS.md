@@ -35,3 +35,8 @@ Run `git remote -v`, `git fetch origin`, and `git branch -r` with the founder's 
 - Genuine package-lock.json could not be recovered/generated because npm DNS/cache access failed → dependency versions left unchanged; no fabricated lockfile.
 - Administrator policy rejected file:// navigation → tested exact HTML content in offline Chromium instead; direct file verification remains failed/blocked.
 - Original repository and archive were not accessible on the user's computer → kept the backup in the workspace, prepared downloadable ZIP and parent copy, and attempted a non-force main push.
+
+## Build lint fix — 2026-12-13
+
+- src/features/app.tsx line 96: unused setState updater argument `s` failed @typescript-eslint/no-unused-vars during `next build` → renamed to `_s`; no behaviour change.
+- src/features/clinical.tsx line 61 (col 1617): unused map index `i` in the dispensing queue `.map((q, i) => …)` failed the same rule → renamed to `_i`; the separate `i` used inside the preceding `.filter` callback is untouched; no behaviour change.

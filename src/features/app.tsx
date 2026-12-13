@@ -93,7 +93,7 @@ export default class App extends React.Component<{
     }
     else {
         hospitalService.saveBrand(h.id, h.brand);
-        this.setState(s => ({ hospitals: hospitalService.list().map(x => x.id === h.id ? h : x) }), () => { this.applyTheme(); this.toast('Theme saved'); });
+        this.setState(_s => ({ hospitals: hospitalService.list().map(x => x.id === h.id ? h : x) }), () => { this.applyTheme(); this.toast('Theme saved'); });
     } };
     updateRx = (rx: Prescription) => { prescriptionService.issue(rx); this.setState({ rx }); if (this.state.role)
         audit.record(this.state.role, 'update', rx.id, new Date().toISOString()); };
