@@ -1,0 +1,11 @@
+import 'server-only';
+import { z } from 'zod';
+import { route,empty } from '../shared/route';
+import { rpc } from '../shared/rpc';
+import { DomainError,messages } from '../shared/errors';
+import { isHexColour } from './rules';
+const colour=z.string().refine(value=>{if(!isHexColour(value))throw new DomainError('COLOUR',400,messages.colour);return true;});
+export const theme=route({public:true,schema:empty,handler:(_i,{client,params})=>rpc(client,'care_theme',{p_slug:z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(100).parse(params.slug)})});
+export const get=route({roles:['hospital_admin'],schema:empty,handler:(_i,{client})=>rpc(client,'care_branding',{p_patch:null,p_reset:false})});
+export const save=route({roles:['hospital_admin'],schema:z.object({primary:colour,accent:colour,neutral:colour}).strict(),handler:(i,{client})=>rpc(client,'care_branding',{p_patch:i,p_reset:false})});
+export const reset=route({roles:['hospital_admin'],schema:empty,handler:(_i,{client})=>rpc(client,'care_branding',{p_patch:null,p_reset:true})});

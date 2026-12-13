@@ -1,0 +1,51 @@
+CARESYNC BACKEND — INDEPENDENT CODE DELIVERY / NOT PRODUCTION READY
+Date: 13 December 2026
+Approval: founder approved implementation; current source unavailable.
+Target: raiyanurrehmankhan-stack/Caresync, main, frontend/; planned branch backend-v1.
+Actual branch/commit: NOT CREATED / NOT VERIFIED (git ls-remote DNS failure).
+No original checkout or files changed; no old ZIP used; no remote/push; no Supabase migration executed.
+
+TEST REPORT (actual commands on Node v22.16.0)
+PASS — node --experimental-strip-types --test tests/backend/rules.test.mjs: 18 tests, 18 passed, 0 failed.
+PASS — strict tsc --noEmit on 9 pure rule/shared TypeScript modules (global TypeScript 5.8.3).
+PASS — TypeScript transpileModule syntax-only diagnostics: 79 files, 0 syntax errors. NOT a full project typecheck.
+PASS — verify-backend-overlay.mjs: 53 route files, 58 method exports, 44 RPC references, 28 table RLS declarations.
+FAIL — database.test.mjs runner: missing @electric-sql/pglite (ERR_MODULE_NOT_FOUND). No SQL executed.
+FAIL — formatting constraint: 115 lines >120 characters in 21 files; full Prettier check unavailable.
+FAIL — git ls-remote and npm ping: DNS EAI_AGAIN / could not resolve GitHub or npm registry.
+NOT VERIFIED — npm ci, genuine lockfile, full lint/typecheck/build, start/console, integration/E2E, smoke, PDF rendering,
+Supabase Auth/MFA/session cookie behavior, all RLS and grants, storage, actual booking race and OTP dispense transaction.
+No dependency installation, no live database access, no fake lockfile or PASS claims.
+
+MODULE STATUS / DEPENDENCIES
+1. Config & shared security: candidate source; 2 rules tests pass (auth idle/mode). Depends on actual Next/Zod/Supabase.
+2. Schema/RLS: 7 SQL files including reference rules, 28 tables. Static inventory passes, runtime not verified.
+3. Auth: candidate gateway/session/MFA/patient code/login/registration/forgot; actual provider unverified. Recovery callback incomplete.
+4. Platform/admin/branding: candidate scoped hospital onboarding, staff invite, branding colours/settings, dashboards. Logo upload missing.
+5. Booking/patients/video: 5 appointment rule tests and 1 video room test pass; SQL booking/cancel/consult/call candidate. Actual call adapter absent.
+6. Prescriptions: 3 rules tests pass; draft/version/check/issue/read SQL candidate; PDF/QR missing.
+7. Pharmacy: 5 rule tests pass; inventory/scan/replace/hold/OTP/dispense SQL and API candidate, no DB transaction test passed.
+8. Reports: 1 retention/time test passes; on-demand PDF adapter candidate; private report storage, report list/download, cron incomplete.
+9. Integration: NOT DONE. No current UI, no existing source changed; no proof that current mock data is removed or new UI screens work.
+10. Docs and delivery: candidate code only; no deployable integrated ZIP or complete OpenAPI.
+Branding rule tests: 1 passed. Total 18. Other tests are static inventory only.
+
+ENDPOINTS / BUSINESS RULE GAPS
+Actual method/path inventory is frontend/docs/backend-route-inventory.json. Candidate handlers use real RPC names;
+no fake success endpoints. Missing: GET healthz; POST demo-session intentionally excluded by founder production update;
+POST/DELETE branding/logo; GET appointments/[id]/call (SQL window exists but provider admission not implemented);
+GET prescriptions/[id]/pdf; GET orders/[id]/labels; GET reports; GET reports/[id]/download; cron daily reports;
+email confirmation/recovery callback, actual invite mail delivery, complete filters/pagination and typed DTO/OpenAPI.
+Lookup POST body intentionally replaces code query string per approved privacy adjustment. Report generate returns an on-demand PDF,
+not stored report record. Existing frontend contracts not audited against current GitHub source. Clinical checks limited to required rules.
+All code including SQL and route adapters requires independent review, dependency installation and local integration testing.
+
+MANUAL STEPS / SAFETY
+Use current GitHub main, Node 22+, backup then local branch backend-v1; do not use obsolete ZIP or experimental Supabase branch.
+Read README-BACKEND.md, docs/DEPENDENCIES.md, FOUNDER-SETUP.md, SECURITY.md, INTEGRATION-CHECKLIST.md and rollback notes.
+Production backend configuration deliberately fails closed in this package. Do not disable guard before actual gates pass.
+Environment variable names only in frontend/.env.backend.example; founder enters actual values privately.
+No fictional production seed records; database test fixtures exist only in test script. Existing frontend mocks not modified.
+
+ZIP CHECK
+Archive integrity and clean extraction verification: see accompanying final chat result. This file does not claim unrun gates.

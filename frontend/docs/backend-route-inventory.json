@@ -1,0 +1,166 @@
+{
+  "auth/csrf": {
+    "GET": "auth.csrf"
+  },
+  "auth/login": {
+    "POST": "auth.login"
+  },
+  "auth/signup": {
+    "POST": "auth.signup"
+  },
+  "auth/logout": {
+    "POST": "auth.logout"
+  },
+  "auth/me": {
+    "GET": "auth.me"
+  },
+  "auth/activity": {
+    "POST": "auth.activity"
+  },
+  "auth/password/forgot": {
+    "POST": "auth.forgot"
+  },
+  "auth/password/reset": {
+    "POST": "auth.reset"
+  },
+  "auth/mfa/enrol": {
+    "POST": "auth.enrol"
+  },
+  "auth/mfa/factors": {
+    "GET": "auth.factors"
+  },
+  "auth/mfa/challenge": {
+    "POST": "auth.challenge"
+  },
+  "auth/mfa/verify": {
+    "POST": "auth.verify"
+  },
+  "auth/patient-code/send": {
+    "POST": "auth.sendPatientCode"
+  },
+  "auth/patient-code/verify": {
+    "POST": "auth.verifyPatientCode"
+  },
+  "public/hospitals/[slug]/theme": {
+    "GET": "branding.theme"
+  },
+  "platform/summary": {
+    "GET": "platform.summary"
+  },
+  "platform/hospitals": {
+    "GET": "platform.hospitals",
+    "POST": "platform.create"
+  },
+  "platform/hospitals/[id]": {
+    "PATCH": "platform.update"
+  },
+  "branding": {
+    "GET": "branding.get",
+    "PUT": "branding.save"
+  },
+  "branding/reset": {
+    "POST": "branding.reset"
+  },
+  "settings": {
+    "GET": "admin.settings",
+    "PUT": "admin.saveSettings"
+  },
+  "admin/dashboard": {
+    "GET": "admin.dashboard"
+  },
+  "admin/staff/invite": {
+    "POST": "admin.invite"
+  },
+  "audit": {
+    "GET": "admin.audit"
+  },
+  "doctors": {
+    "GET": "admin.doctors",
+    "POST": "admin.addDoctor"
+  },
+  "doctors/[id]": {
+    "PATCH": "admin.updateDoctor"
+  },
+  "doctors/[id]/schedule": {
+    "PUT": "admin.schedule"
+  },
+  "doctors/[id]/slots": {
+    "GET": "appointments.slots"
+  },
+  "appointments": {
+    "GET": "appointments.list",
+    "POST": "appointments.book"
+  },
+  "appointments/[id]/cancel": {
+    "POST": "appointments.cancel"
+  },
+  "patient/home": {
+    "GET": "patients.home"
+  },
+  "doctor/dashboard": {
+    "GET": "patients.doctorDashboard"
+  },
+  "doctor/patients": {
+    "GET": "patients.doctorPatients"
+  },
+  "doctor/consultations/[appointmentId]": {
+    "GET": "appointments.consultation"
+  },
+  "doctor/consultations/[appointmentId]/complete": {
+    "POST": "appointments.complete"
+  },
+  "prescriptions": {
+    "GET": "prescriptions.list"
+  },
+  "prescriptions/[id]": {
+    "GET": "prescriptions.detail"
+  },
+  "prescriptions/drafts": {
+    "POST": "prescriptions.draft"
+  },
+  "prescriptions/[id]/draft": {
+    "PUT": "prescriptions.save"
+  },
+  "prescriptions/[id]/check": {
+    "POST": "prescriptions.check"
+  },
+  "prescriptions/[id]/issue": {
+    "POST": "prescriptions.issue"
+  },
+  "pharmacy/queue": {
+    "GET": "pharmacy.queue"
+  },
+  "pharmacy/inventory": {
+    "GET": "pharmacy.inventory"
+  },
+  "pharmacy/prescriptions/lookup": {
+    "POST": "pharmacy.lookup"
+  },
+  "pharmacy/orders/[id]": {
+    "GET": "pharmacy.order"
+  },
+  "orders/[id]/scan": {
+    "POST": "pharmacy.scan"
+  },
+  "orders/[id]/replace-batch": {
+    "POST": "pharmacy.replace"
+  },
+  "orders/[id]/hold": {
+    "POST": "pharmacy.hold"
+  },
+  "orders/[id]/otp/send": {
+    "POST": "pharmacy.sendOtp"
+  },
+  "orders/[id]/dispense": {
+    "POST": "pharmacy.dispense"
+  },
+  "pharmacy/medicines": {
+    "POST": "pharmacy.addMedicine"
+  },
+  "pharmacy/stock-batches": {
+    "POST": "pharmacy.addBatch"
+  },
+  "reports/generate": {
+    "POST": "reports.generate"
+  }
+}

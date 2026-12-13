@@ -2,6 +2,9 @@
   "name": "caresync-frontend",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -12,33 +15,41 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "preview:build": "node scripts/build-preview.cjs",
-    "preview:test": "node scripts/verify-preview.cjs"
+    "preview:test": "node scripts/verify-preview.cjs",
+    "test:backend": "node --experimental-strip-types --test tests/backend/rules.test.mjs",
+    "test:backend:db": "node --experimental-strip-types --test tests/backend/database.test.mjs"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tanstack/react-query": "^5.0.0",
+    "lucide-react": "^0.468.0",
     "next": "^15.5.0",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "lucide-react": "^0.468.0",
-    "qrcode": "^1.5.4",
-    "@tanstack/react-query": "^5.0.0",
-    "zustand": "^5.0.0",
     "react-hook-form": "^7.0.0",
+    "server-only": "^0.0.1",
     "zod": "^3.0.0",
-    "@radix-ui/react-dialog": "^1.1.0"
+    "zustand": "^5.0.0"
   },
   "devDependencies": {
-    "typescript": "^5.7.0",
+    "@electric-sql/pglite": "^0.6.3",
+    "@eslint/js": "^9.0.0",
+    "@playwright/test": "^1.50.0",
+    "@tailwindcss/postcss": "^4.0.0",
     "@types/node": "^22.0.0",
+    "@types/pdfkit": "^0.17.7",
+    "@types/qrcode": "^1.5.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@types/qrcode": "^1.5.5",
-    "vitest": "^3.0.0",
-    "@playwright/test": "^1.50.0",
     "eslint": "^9.0.0",
-    "@eslint/js": "^9.0.0",
-    "typescript-eslint": "^8.0.0",
     "prettier": "^3.0.0",
     "tailwindcss": "^4.0.0",
-    "@tailwindcss/postcss": "^4.0.0"
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.0.0"
   }
 }

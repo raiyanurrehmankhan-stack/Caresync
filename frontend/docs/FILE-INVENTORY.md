@@ -1,0 +1,105 @@
+# File inventory
+Each item is newly authored in the independent overlay unless noted. No original GitHub files were modified.
+
+- `PACKAGE-REPORT.txt` — Delivery, setup, security, API inventory or verification documentation.
+- `frontend/.env.backend.example` — Environment names only; no actual values.
+- `frontend/README-BACKEND.md` — Delivery, setup, security, API inventory or verification documentation.
+- `frontend/docs/CareSync_Backend_Plan.pdf` — Original founder-provided backend plan, copied unchanged.
+- `frontend/docs/DECISIONS.md` — Delivery, setup, security, API inventory or verification documentation.
+- `frontend/docs/DEPENDENCIES.md` — Delivery, setup, security, API inventory or verification documentation.
+- `frontend/docs/FOUNDER-SETUP.md` — Delivery, setup, security, API inventory or verification documentation.
+- `frontend/docs/INTEGRATION-CHECKLIST.md` — Delivery, setup, security, API inventory or verification documentation.
+- `frontend/docs/MIGRATION-ROLLBACK.md` — Delivery, setup, security, API inventory or verification documentation.
+- `frontend/docs/SECURITY.md` — Delivery, setup, security, API inventory or verification documentation.
+- `frontend/docs/backend-route-inventory.json` — Delivery, setup, security, API inventory or verification documentation.
+- `frontend/scripts/verify-backend-overlay.mjs` — Static route and migration reference verification.
+- `frontend/src/app/api/v1/admin/dashboard/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/admin/staff/invite/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/appointments/[id]/cancel/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/appointments/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/audit/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/activity/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/csrf/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/login/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/logout/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/me/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/mfa/challenge/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/mfa/enrol/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/mfa/factors/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/mfa/verify/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/password/forgot/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/password/reset/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/patient-code/send/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/patient-code/verify/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/auth/signup/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/branding/reset/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/branding/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/doctor/consultations/[appointmentId]/complete/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/doctor/consultations/[appointmentId]/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/doctor/dashboard/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/doctor/patients/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/doctors/[id]/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/doctors/[id]/schedule/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/doctors/[id]/slots/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/doctors/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/orders/[id]/dispense/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/orders/[id]/hold/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/orders/[id]/otp/send/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/orders/[id]/replace-batch/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/orders/[id]/scan/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/patient/home/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/pharmacy/inventory/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/pharmacy/medicines/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/pharmacy/orders/[id]/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/pharmacy/prescriptions/lookup/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/pharmacy/queue/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/pharmacy/stock-batches/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/platform/hospitals/[id]/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/platform/hospitals/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/platform/summary/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/prescriptions/[id]/check/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/prescriptions/[id]/draft/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/prescriptions/[id]/issue/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/prescriptions/[id]/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/prescriptions/drafts/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/prescriptions/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/public/hospitals/[slug]/theme/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/reports/generate/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/app/api/v1/settings/route.ts` — Thin Next.js Node route adapter exporting the named domain handler.
+- `frontend/src/contracts/backend-client.ts` — Same-origin HTTP client with CSRF token; UI integration pending.
+- `frontend/src/server/admin/routes.ts` — Zod-validated domain API methods and RPC orchestration.
+- `frontend/src/server/appointments/routes.ts` — Zod-validated domain API methods and RPC orchestration.
+- `frontend/src/server/appointments/rules.ts` — Independent domain rules and validation.
+- `frontend/src/server/auth/email.ts` — Server-only email provider interface and sender.
+- `frontend/src/server/auth/permissions.ts` — Five roles, session and local/hosted data mode checks.
+- `frontend/src/server/auth/routes.ts` — Zod-validated domain API methods and RPC orchestration.
+- `frontend/src/server/branding/routes.ts` — Zod-validated domain API methods and RPC orchestration.
+- `frontend/src/server/branding/rules.ts` — Independent domain rules and validation.
+- `frontend/src/server/config/environment.ts` — Live configuration validation and review-only production guard.
+- `frontend/src/server/patients/routes.ts` — Zod-validated domain API methods and RPC orchestration.
+- `frontend/src/server/pharmacy/routes.ts` — Zod-validated domain API methods and RPC orchestration.
+- `frontend/src/server/pharmacy/rules.ts` — Independent domain rules and validation.
+- `frontend/src/server/platform/routes.ts` — Zod-validated domain API methods and RPC orchestration.
+- `frontend/src/server/prescriptions/routes.ts` — Zod-validated domain API methods and RPC orchestration.
+- `frontend/src/server/prescriptions/rules.ts` — Independent domain rules and validation.
+- `frontend/src/server/reports/pdf.ts` — On-demand A4 PDF renderer.
+- `frontend/src/server/reports/routes.ts` — Zod-validated domain API methods and RPC orchestration.
+- `frontend/src/server/reports/rules.ts` — Independent domain rules and validation.
+- `frontend/src/server/shared/clock.ts` — Injectable clock and Karachi date helpers.
+- `frontend/src/server/shared/errors.ts` — Domain error type and required user messages.
+- `frontend/src/server/shared/route.ts` — Common request validation, CSRF, session and errors.
+- `frontend/src/server/shared/rpc.ts` — Database call wrapper with safe error mapping.
+- `frontend/src/server/supabase/client.ts` — Server-only Supabase SSR cookie client.
+- `frontend/src/server/supabase/privileged.ts` — Restricted service-role client for provisioning/cron only.
+- `frontend/src/server/video/rules.ts` — Independent domain rules and validation.
+- `frontend/supabase/migrations/001_schema.sql` — Ordered database migration candidate; see migration rollback notes.
+- `frontend/supabase/migrations/002_security.sql` — Ordered database migration candidate; see migration rollback notes.
+- `frontend/supabase/migrations/003_auth.sql` — Ordered database migration candidate; see migration rollback notes.
+- `frontend/supabase/migrations/004_booking_prescriptions.sql` — Ordered database migration candidate; see migration rollback notes.
+- `frontend/supabase/migrations/005_pharmacy.sql` — Ordered database migration candidate; see migration rollback notes.
+- `frontend/supabase/migrations/006_admin_reports.sql` — Ordered database migration candidate; see migration rollback notes.
+- `frontend/supabase/migrations/007_reference_rules.sql` — Ordered database migration candidate; see migration rollback notes.
+- `frontend/supabase/seed.sql` — Mandatory non-fictional interaction reference records only.
+- `frontend/tests/backend/database.test.mjs` — Isolated rules or disposable database test code.
+- `frontend/tests/backend/rules.test.mjs` — Isolated rules or disposable database test code.
+- `frontend/docs/FILE-INVENTORY.md` — This inventory.
